@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8f6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小橘记账">
+<meta name="description" content="随手记下每一次花费，按周、月和年回顾支出。">
+<title>小橘记账</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand"><img src="./mark.svg" width="44" height="44" alt="">小橘记账</div>
+  <div class="tools">
+    <button id="settings" class="quiet" aria-label="数据管理"><i data-icon="Database"></i>数据管理</button>
+    <button class="primary add" id="desk-add"><i data-icon="Plus"></i>记一笔</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <noscript>请开启 JavaScript 后重新打开记账本。</noscript>
+  <div id="failure" class="notice" role="alert" hidden></div>
+  <div id="demo" class="notice" hidden><span>示例数据不会存入账本</span><button id="leave">退出示例</button></div>
+  <div class="control">
+    <div class="segments" aria-label="统计周期" role="group">
+      <button data-period="week" aria-pressed="true">近 7 天</button>
+      <button data-period="month" aria-pressed="false">近 30 天</button>
+      <button data-period="year" aria-pressed="false">近一年</button>
+    </div>
+    <div class="range">
+      <button class="ico" id="prev" aria-label="上一时段"><i data-icon="ChevronLeft"></i></button>
+      <div id="range-label"><i data-icon="CalendarDays"></i><span id="date-label"></span></div>
+      <button class="ico" id="next" aria-label="下一时段" disabled><i data-icon="ChevronRight"></i></button>
+    </div>
+  </div>
+  <section class="hero" aria-label="支出概览">
+    <svg class="land" viewBox="0 0 1100 226" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#bdebd8" opacity=".64" d="M300 226C470 219 563 100 748 139S925 129 1100 74V226Z"/>
+      <path fill="#a0e2c6" opacity=".53" d="M376 226C599 154 656 225 831 188S1023 125 1100 149V226Z"/>
+      <path fill="#85d4b1" opacity=".35" d="M610 226C793 197 916 231 1100 173V226Z"/>
+    </svg>
+    <svg class="clouds" viewBox="0 0 580 220" aria-hidden="true">
+      <g fill="#fff" opacity=".79"><path d="M52 83c0-7 8-13 18-12 5-23 38-27 47 0 9-5 21-1 24 9 6-1 11 1 11 5H52Z"/><path d="M443 53q1-7 14-8c3-17 29-19 35 0q14-1 17 8Z"/></g>
+      <g fill="none" stroke="#6cbe9e" stroke-linecap="round" stroke-width="2.4"><path d="M158 32q6-1 9 5 4-7 10-7m-38 12q5 1 7 5 4-4 8-4"/></g>
+      <g stroke="#53b48b" opacity=".6" stroke-linecap="round" stroke-width="3"><path d="m42 172-3-5m10 2 2-6m-60 38-3-5m10 3 2-6m522-54-2-5m8 4 3-6"/></g>
+    </svg>
+    <img class="mascot" src="./orange.svg" alt="">
+    <div class="summary">
+      <h1><span id="total-title">总支出</span><button id="privacy" class="ico" aria-label="隐藏金额" aria-pressed="false"><i data-icon="Eye"></i></button></h1>
+      <div class="amount"><span class="currency">¥</span><strong id="total">0.00</strong></div>
+      <div class="stats"><div><span id="average-label">日均支出</span><b id="average">¥0.00</b></div><div><span>消费笔数</span><b id="count">0 笔</b></div></div>
+    </div>
+  </section>
+  <div class="panels">
+    <section class="card analysis">
+      <div class="card-top">
+        <div class="tabs" role="group" aria-label="图表类型">
+          <button data-chart="line" aria-pressed="true">支出趋势</button>
+          <button data-chart="category" aria-pressed="false">分类占比</button>
+        </div>
+        <span id="unit">单位：元</span>
+      </div>
+      <div id="plot"></div>
+      <div id="breakdown" hidden></div>
+    </section>
+    <section class="card details">
+      <div class="card-top">
+        <h2>账单明细</h2>
+        <div class="tools">
+          <button class="ico" id="search-btn" aria-label="搜索消费场景" aria-expanded="false"><i data-icon="Search"></i></button>
+          <button class="ico" id="filter-btn" aria-label="分类筛选" aria-expanded="false"><i data-icon="ListFilter"></i></button>
+        </div>
+      </div>
+      <div class="filters" hidden>
+        <input id="search" placeholder="搜索消费场景" aria-label="输入消费场景" type="search" maxlength="60" hidden>
+        <div id="chips" hidden></div>
+      </div>
+      <div id="rows"></div>
+    </section>
+  </div>
+</main>
+<div class="mobile-add"><button class="primary add" id="phone-add"><i data-icon="Plus"></i>记一笔</button></div>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="expense" novalidate>
+    <div class="modal-title"><h2 id="editor-title">记一笔</h2><button type="button" class="ico close" aria-label="关闭"><i data-icon="X"></i></button></div>
+    <div class="modal-inner">
+      <label for="money">支出金额</label>
+      <div class="input-money"><span>¥</span><input id="money" inputmode="decimal" maxlength="13" autocomplete="off" placeholder="0.00" required></div>
+      <fieldset><legend>消费分类</legend><div id="categories"></div></fieldset>
+      <label for="scene">消费场景</label>
+      <input id="scene" type="text" placeholder="例如，和朋友吃火锅" maxlength="60" autocomplete="off" required>
+      <div class="when">
+        <div><label for="date">日期</label><input type="date" id="date" min="0002-01-01" required></div>
+        <div><label for="time">时间</label><input type="time" id="time" required></div>
+      </div>
+      <p class="error" id="input-error" role="alert" hidden></p>
+      <div class="form-actions">
+        <button type="button" class="danger" id="del" hidden><i data-icon="Trash2"></i>删除</button>
+        <button type="submit" class="primary" id="save">保存</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<dialog id="data" aria-labelledby="data-title">
+  <div class="modal-title"><h2 id="data-title">数据管理</h2><button class="ico close" aria-label="关闭"><i data-icon="X"></i></button></div>
+  <div class="modal-inner">
+    <div class="storage"><i data-icon="Smartphone"></i><div><b id="local-count"></b><p>账单只保存在当前设备的这个应用里。换机或清理网站数据前，请先备份。</p></div></div>
+    <button class="option" id="export"><i data-icon="FileDown"></i><span><b>导出备份</b><small>保存全部账单为 JSON 文件</small></span></button>
+    <button class="option" id="import"><i data-icon="FileUp"></i><span><b>恢复备份</b><small>只添加缺少的记录，保留已有账单</small></span></button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <p class="error" id="file-error" role="alert" hidden></p>
+    <div class="offline"><b id="offline-status">正在检查离线状态…</b>
+    <p id="install-info">在 iPhone 的 Safari 中点“分享”，选择“添加到主屏幕”。首次从主屏幕打开时请保持联网，确认离线就绪后再开始记账。</p></div>
+  </div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <div class="modal-inner">
+    <h2 id="confirm-title"></h2><p id="confirm-detail"></p>
+    <div class="form-actions"><button class="secondary" id="cancel">取消</button><button class="primary" id="accept">确认</button></div>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

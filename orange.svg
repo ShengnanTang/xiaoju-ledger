@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" stroke="#48372b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="none">
+    <ellipse fill="#90d7b8" opacity=".6" cx="161" cy="218" rx="146" ry="11"/>
+    <ellipse fill="#70c7a4" opacity=".72" cx="166" cy="219" rx="107" ry="7.5"/>
+    <path fill="#61c19c" d="M257 202C260 178 275 128 302 133C324 138 289 180 257 202Z"/>
+    <path fill="none" stroke="#359976" stroke-width="2.8" d="M261 197Q278 165 295 150"/>
+    <path fill="#85d6ad" d="M266 202C283 174 309 168 314 179C317 193 290 203 266 202Z"/>
+    <path fill="#64bc8f" d="M58 211C32 181 6 180 6 191C6 206 40 213 58 211Z"/>
+    <path fill="#ffb42f" d="M252 19Q253 31 264 34Q254 35 252 48Q250 35 240 34Q250 31 252 19ZM38 76Q39 89 49 91Q39 93 38 106Q36 93 26 91Q36 89 38 76Z"/>
+    <path fill="#ffcf42" d="M289 92Q290 102 300 105Q290 107 289 118Q287 107 278 105Q287 103 289 92ZM47 8Q48 19 56 21Q48 23 47 32Q46 23 38 21Q46 19 47 8Z"/>
+    <circle cx="243" cy="70" r="3.5" fill="#ffae52"/>
+    <circle cx="14" cy="110" r="3.2" fill="#fff"/>
+    <circle cx="297" cy="36" r="4" fill="#fff"/>
+  </g>
+  <!-- Loose change -->
+  <g transform="translate(276 66) rotate(28)">
+    <rect x="-15" y="-18" width="28" height="36" rx="14" fill="#f6a934"/>
+    <ellipse cx="3" rx="12" ry="18" fill="#ffda67"/>
+    <ellipse cx="3.5" rx="6" ry="11" stroke="#e29326" stroke-width="2" fill="#ffcd3a"/>
+    <path d="M2 -11Q7 -15 10 -6" fill="none" stroke="#fff9c7" stroke-width="3"/>
+  </g>
+  <g transform="translate(26 48) rotate(-33) scale(.78)">
+    <rect x="-15" y="-18" width="28" height="36" rx="14" fill="#f6a934"/>
+    <ellipse cx="-5" rx="11" ry="18" fill="#ffda67"/>
+    <ellipse cx="-5" rx="5" ry="11" stroke="#e29326" stroke-width="2.5" fill="#ffcd3a"/>
+    <path d="M-9 -9Q-6 -15 -2 -11" fill="none" stroke="#fff9c7"/>
+  </g>
+  <!-- Tail -->
+  <path fill="#ffae52" d="M112 176C70 196 59 182 60 147C61 108 23 103 19 141C14 191 52 232 111 210Z"/>
+  <path stroke="none" fill="#e87e37" d="M29 181Q33 166 60 163Q60 170 63 176Q45 180 40 194ZM57 206Q57 192 72 183Q80 186 88 183Q79 192 76 211Z"/>
+  <path stroke="none" fill="#fff5dc" d="M21 148C18 109 57 103 58 148Q43 143 21 148Z"/>
+  <path fill="none" d="M112 176C70 196 59 182 60 147C61 108 23 103 19 141C14 191 52 232 111 210Z"/>
+  <!-- Round belly, hind foot -->
+  <path fill="#ffae52" d="M96 124C77 148 73 188 87 204Q94 219 126 218L186 216Q200 174 167 119Z"/>
+  <path stroke="none" fill="#e87531" d="M86 150L99 156Q107 159 101 163L83 164ZM81 173L95 176Q101 179 96 183L83 186Z"/>
+  <path stroke="none" fill="#fff5dc" d="M114 211C100 183 109 140 139 139Q183 140 174 213Z"/>
+  <path fill="#fff5dc" d="M103 197C116 185 137 193 135 207C134 217 124 220 105 219C93 218 89 205 103 197Z"/>
+  <path fill="none" stroke-width="2.7" d="M110 219L111 214M121 218L122 213"/>
+  <!-- Tabby -->
+  <g transform="translate(56 10) rotate(-7 80 75)">
+    <path fill="#ffae52" d="M8 65C5 44 5 13 14 8S42 15 55 25Q80 19 105 25C120 14 138 3 146 8S155 44 152 65C174 119 136 136 80 136S-14 119 8 65Z"/>
+    <g stroke="none">
+      <path fill="#fff5dc" d="M8 104Q29 113 49 97C69 82 94 82 113 97Q132 112 152 104C143 124 117 134 80 134S17 124 8 104Z"/>
+      <path fill="#ff8b61" d="M18 56Q13 20 20 19Q24 17 44 32Q30 38 18 56ZM142 56Q147 20 140 19Q136 17 116 32Q130 38 142 56Z"/>
+      <path fill="#e87531" d="M73 25L75 43C76 50 84 50 85 43L87 25ZM55 27L59 38C61 43 68 42 67 36L66 26ZM94 26L93 36C92 42 99 43 101 38L105 27ZM8 69L26 76Q33 80 25 84L5 81ZM5 92L22 93Q30 95 23 100L8 104ZM152 69L134 76Q127 80 135 84L155 81ZM155 92L138 93Q130 95 137 100L152 104Z"/>
+      <ellipse cx="39" cy="93" rx="11" ry="6.5" fill="#ff8972"/>
+      <ellipse cx="121" cy="93" rx="11" ry="6.5" fill="#ff8972"/>
+      <g fill="#40332b">
+        <ellipse cx="53" cy="79" rx="5.8" ry="7.2"/>
+        <ellipse cx="107" cy="79" rx="5.8" ry="7.2"/>
+        <path d="M75 89Q80 87 85 89Q88 91 80 96Q72 91 75 89"/>
+      </g>
+      <path fill="#fff" d="M53 76a1.65 1.65 0 1 0 0 .01ZM107 76a1.65 1.65 0 1 0 0 .01Z"/>
+      <path fill="#ff8770" d="M71 102Q80 98 89 102Q88 115 80 115Q72 115 71 102Z"/>
+    </g>
+    <path fill="none" stroke-width="3.6" d="M71 102C73 119 87 119 89 102M65 99C67 104 77 103 80 95C83 103 93 104 95 99"/>
+    <path fill="none" d="M8 65C5 44 5 13 14 8S42 15 55 25Q80 19 105 25C120 14 138 3 146 8S155 44 152 65C174 119 136 136 80 136S-14 119 8 65Z"/>
+  </g>
+  <!-- Piggy bank -->
+  <path fill="#3da889" d="M224 153C231 125 248 122 250 133Q251 139 248 149Z"/>
+  <path fill="#85dfba" d="M142 183C139 149 166 132 205 132Q227 131 244 142Q266 152 269 177Q272 202 249 211L247 218Q245 222 233 221Q228 221 226 216Q206 222 181 217C179 222 171 223 163 221Q159 221 158 211Q142 201 142 183Z"/>
+  <path fill="#54c99f" stroke="none" d="M145 184Q158 206 195 208Q241 212 267 186Q266 198 247 210L245 217Q239 221 232 218L228 213Q208 219 180 215Q174 222 164 219L160 210Q145 198 145 184Z"/>
+  <path fill="#80dfb7" d="M236 150Q230 130 225 131Q218 134 214 151"/>
+  <path stroke="none" fill="#3da889" d="M220 147Q226 129 230 147Z"/>
+  <ellipse cx="233" cy="167" rx="4.3" ry="5.5" fill="#45352d" stroke="none"/>
+  <ellipse cx="259" cy="163" rx="3.4" ry="5" fill="#45352d" stroke="none"/>
+  <ellipse cx="222" cy="183" rx="8.5" ry="5" fill="#ffa58d" stroke="none"/>
+  <g transform="translate(254 184) rotate(-6)">
+    <rect x="-18" y="-11" width="38" height="23" rx="11.5" fill="#b5f5d3"/>
+    <path d="M-1 -2V3M10 -2V3"/>
+  </g>
+  <path stroke="#ddfff0" stroke-width="5" fill="none" d="M163 156Q170 151 179 152"/>
+  <path fill="none" stroke-width="5" d="M182 145Q192 142 205 143"/>
+  <!-- A gold coin with a paw print -->
+  <g transform="translate(210 96) rotate(12)">
+    <circle r="31.3" fill="#f7a728"/>
+    <circle cx="-4" r="30" fill="#ffda67"/>
+    <circle cx="-4" r="23.3" fill="#ffc842" stroke="#e39122" stroke-width="2.4"/>
+    <path d="M-24 -17Q-18 -25 -7 -26M2 25Q9 24 15 18" stroke="#fff4b9" fill="none" stroke-width="4"/>
+    <g stroke="#c7751d" stroke-width="2.3" fill="#ffeb93">
+      <path d="M-16 8Q-15 4 -9 0Q-4 -4 1 0L8 6C11 11 8 16 3 15Q-4 12 -11 15Q-19 15 -16 8Z"/>
+      <ellipse cx="-4" cy="-12" rx="3.8" ry="5"/>
+      <ellipse cx="-15" cy="-6" rx="3.6" ry="4.6" transform="rotate(-24 -15 -6)"/>
+      <ellipse cx="7" cy="-6" rx="3.6" ry="4.6" transform="rotate(24 7 -6)"/>
+    </g>
+  </g>
+  <!-- Front paws -->
+  <g transform="translate(8 -9) rotate(-38 165 134)">
+    <rect x="145" y="121" width="42" height="26" rx="13" fill="#fff5dc"/>
+    <path stroke="none" fill="#ffae52" d="M160 123Q155 133 161 145C143 145 142 124 160 123Z"/>
+    <path d="M181 129L186 128M181 136L186 136" stroke-width="2.7"/>
+  </g>
+  <g transform="rotate(19 139 171)">
+    <rect x="116" y="156" width="49" height="31" rx="15.5" fill="#ffae52"/>
+    <path stroke="none" fill="#fff5dc" d="M140 158H150C167 158 167 185 149 185H140Q132 171 140 158Z"/>
+    <path d="M158 167L163 167M158 176L163 176" stroke-width="2.7"/>
+  </g>
+  <!-- Stacked coins -->
+  <g stroke-width="3" fill="#ffba42" transform="translate(11 2)">
+    <rect x="259" y="211" width="41" height="10" rx="5"/>
+    <rect x="256" y="202" width="41" height="10" rx="5"/>
+    <ellipse cx="276.5" cy="203" rx="20" ry="4.8" fill="#ffdc69"/>
+    <path d="M268 208V211M272 214V218" stroke="#fff5bf" stroke-width="2.5"/>
+  </g>
+</svg>
